@@ -13,7 +13,7 @@
 
 ## 怎么区分参数影响和划分影响
 
-先复现课程的顺序划分，然后检查训练集内的五折预测，最后固定训练规模做 20 次分层随机划分。表中“误判成 8”只统计真实类别不为 8、模型却预测为 8 的样本。
+先按原始顺序划分数据，然后检查训练集内的五折预测，最后固定训练规模做 20 次分层随机划分。表中“误判成 8”只统计真实类别不为 8、模型却预测为 8 的样本。
 
 | 评估方式 | gamma | 准确率 | 误判成 8 / 全部错误 |
 |---|---:|---:|---:|
@@ -62,9 +62,7 @@ python faces.py --train data/train --test data/test --models models
 
 本次使用 Georgia Tech 的 s01、s02、s03，每人 01–10 号训练、11–15 号测试。脚本检查重复文件，只写汇总指标。仓库不包含人脸图片、特征向量、分类器或模型权重。使用其他数据时，结果会随照片、身份数和划分变化。
 
-## 来源与范围
-
-这是一份基于[课程示例](https://github.com/liuhuijiayou/MachineLearningClass)整理的学习项目。课程部分复现分类、聚类、单层网络和人脸识别。扩展部分考察错分集中现象，补充了折外预测、配对实验和自动测试。代码整理和扩展实验使用了 AI 编程工具辅助。
+## 数据、模型与第三方代码
 
 - 数据来自 [scikit-learn Digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html)、[Keras MNIST](https://keras.io/api/datasets/mnist/) 和 [Georgia Tech Face Database](https://www.anefian.com/research/face_reco.htm)。
 - [OpenFace 模型](https://cmusatyalab.github.io/openface/models-and-accuracies/)与 [dlib 关键点模型](https://github.com/davisking/dlib-models)需另行获取，使用前请查看各自的使用条件。
